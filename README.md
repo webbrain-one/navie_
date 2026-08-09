@@ -1,3 +1,5 @@
+
+
 # Navie - GitHub自动注册系统
 
 基于PostgreSQL的分布式GitHub自动注册系统，采用现代化的项目结构和Web管理界面。
@@ -98,7 +100,11 @@ flake8 src/
 
 ## 📝 配置说明
 
-数据库连接配置在 `config/config.py` 中：
+数据库连接参数在 `config/config.py` 中定义（默认读取环境变量）：
 ```python
-DATABASE_URL = "postgresql://github_signup_user:GhSignup2024!@localhost:5432/github_account"
+DB_HOST = os.getenv('DB_HOST', 'localhost')
+DB_PORT = int(os.getenv('DB_PORT', '5432'))
+DB_NAME = os.getenv('DB_NAME', 'github_account')
+DB_USER = os.getenv('DB_USER', 'github_signup_user')
+DB_PASSWORD = os.getenv('DB_PASSWORD', 'GhSignup2024!')
 ```
